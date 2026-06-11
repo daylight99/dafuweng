@@ -1,0 +1,13 @@
+# 构建环境与依赖（体积大，不应上传）
+.android-build/
+.cap/
+node_modules/
+*.apk
+
+# Agent 与系统文件
+.agent/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

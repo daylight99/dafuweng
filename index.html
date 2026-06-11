@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d6cdf" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>大富翁 · 卡通版</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 开始界面 -->
+  <div id="screen-start" class="screen active">
+    <div class="start-card">
+      <h1 class="game-title">🏙️ 大富翁</h1>
+      <p class="subtitle">卡通环游世界版</p>
+      <div class="player-setup">
+        <label>选择玩家人数</label>
+        <div class="count-picker">
+          <button class="count-btn" data-count="2">2人</button>
+          <button class="count-btn active" data-count="3">3人</button>
+          <button class="count-btn" data-count="4">4人</button>
+        </div>
+      </div>
+      <div id="player-names" class="player-names"></div>
+      <button id="btn-start" class="btn-primary">开始游戏 🎲</button>
+      <p class="hint">提示：可安装到手机桌面，像 App 一样全屏游玩</p>
+    </div>
+  </div>
+
+  <!-- 游戏界面 -->
+  <div id="screen-game" class="screen">
+    <div class="game-wrap">
+      <div class="board-area">
+        <canvas id="board-canvas"></canvas>
+        <div id="board-center" class="board-center">
+          <div id="dice-area" class="dice-area">
+        <div class="dice" id="dice1">🎲</div>
+      </div>
+          <div id="center-msg" class="center-msg">轮到你了</div>
+          <button id="btn-roll" class="btn-roll">掷骰子</button>
+        </div>
+      </div>
+      <div class="hud">
+        <div id="players-panel" class="players-panel"></div>
+        <div id="log-panel" class="log-panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗层 -->
+  <div id="modal-layer" class="modal-layer">
+    <div class="modal-card" id="modal-card">
+      <div id="modal-content"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- 胜利界面 -->
+  <div id="screen-win" class="screen">
+    <div class="win-card">
+      <h1>🏆 游戏结束</h1>
+      <p id="win-text"></p>
+      <button id="btn-restart" class="btn-primary">再来一局</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>

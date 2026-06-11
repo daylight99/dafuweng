@@ -1,0 +1,207 @@
+/* ============================================================
+ * style.css —— 卡通风格大富翁
+ * ============================================================ */
+:root{
+  --primary:#2d6cdf;
+  --accent:#f7d325;
+  --bg:#f0f7ff;
+  --ink:#2c3e50;
+  --radius:18px;
+  --shadow:0 6px 18px rgba(45,108,223,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;}
+body{
+  font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+  background:linear-gradient(160deg,#cfe7ff,#f0f7ff 50%,#fff7e6);
+  color:var(--ink);overflow:hidden;user-select:none;
+}
+.screen{display:none;width:100%;height:100%;position:absolute;inset:0;}
+.screen.active{display:flex;}
+
+/* ===== 开始界面 ===== */
+#screen-start{align-items:center;justify-content:center;padding:20px;}
+.start-card{
+  background:#fff;border-radius:24px;padding:28px 24px;width:100%;max-width:380px;
+  box-shadow:var(--shadow);text-align:center;
+  border:3px solid #fff;
+}
+.game-title{font-size:42px;margin:6px 0;color:var(--primary);text-shadow:2px 2px 0 var(--accent);}
+.subtitle{margin:0 0 20px;color:#7a8aa0;font-size:15px;}
+.player-setup label{display:block;font-weight:700;margin-bottom:10px;color:#556;}
+.count-picker{display:flex;gap:10px;justify-content:center;margin-bottom:18px;}
+.count-btn{
+  flex:1;padding:12px 0;border:2px solid #d9e4f5;background:#f5f9ff;border-radius:14px;
+  font-size:16px;font-weight:700;color:#667;cursor:pointer;transition:.15s;
+}
+.count-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-2px);}
+.player-names{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.name-row{display:flex;align-items:center;gap:10px;}
+.name-token{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.name-input{flex:1;padding:11px 14px;border:2px solid #e2ebf7;border-radius:12px;font-size:16px;outline:none;}
+.name-input:focus{border-color:var(--primary);}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),#4a82e8);color:#fff;border:none;
+  padding:15px 0;width:100%;border-radius:16px;font-size:18px;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 14px rgba(45,108,223,.35);transition:.15s;
+}
+.btn-primary:active{transform:scale(.97);}
+.btn-ghost{background:#eef2f8;color:#667;border:none;padding:13px 20px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;}
+.hint{margin-top:14px;font-size:12px;color:#9aa7bb;}
+
+/* ===== 游戏界面（横屏布局：棋盘铺满，侧栏窄条）===== */
+#screen-game{overflow:hidden;}
+.game-wrap{display:flex;flex-direction:row;align-items:stretch;width:100%;height:100%;padding:4px;gap:4px;}
+.board-area{
+  position:relative;flex:1;min-width:0;height:100%;
+  display:grid;place-items:center;
+}
+#board-canvas{display:block;border-radius:14px;}
+.board-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:54%;height:54%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  pointer-events:none;
+}
+.board-center>*{pointer-events:auto;}
+.dice-area{display:flex;gap:10px;}
+.dice{font-size:min(9vw,46px);background:#fff;border-radius:12px;width:1.4em;height:1.4em;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.18);}
+.center-msg{font-size:14px;font-weight:700;color:var(--primary);text-align:center;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:10px;}
+.btn-roll{
+  background:linear-gradient(135deg,#f39c12,#f7d325);color:#5a4500;border:none;
+  padding:12px 28px;border-radius:30px;font-size:17px;font-weight:800;cursor:pointer;
+  box-shadow:0 5px 12px rgba(243,156,18,.4);transition:.15s;
+}
+.btn-roll:active{transform:scale(.95);}
+.btn-roll:disabled{opacity:.45;cursor:default;}
+.btn-manage{
+  background:#fff;border:2px solid var(--primary);color:var(--primary);
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;
+}
+
+/* HUD（右侧窄侧栏）*/
+.hud{flex:none;width:118px;display:flex;flex-direction:column;gap:5px;min-height:0;}
+.players-panel{display:flex;flex-direction:column;gap:5px;}
+.player-chip{
+  display:flex;flex-direction:column;background:#fff;border-radius:10px;padding:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);border-left:4px solid var(--c);font-size:12px;transition:.2s;
+  overflow:hidden;
+}
+.player-chip.active{box-shadow:0 0 0 2px var(--accent);transform:translateY(-1px);}
+.player-chip.dead{opacity:.4;filter:grayscale(1);}
+.pc-head{display:flex;align-items:center;gap:5px;padding:6px 6px;cursor:pointer;}
+.pc-token{font-size:18px;flex:none;}
+.pc-info{display:flex;flex-direction:column;line-height:1.15;flex:1;min-width:0;}
+.pc-info b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-info em{font-style:normal;color:#889;font-weight:700;font-size:10px;}
+.pc-detail-hint{font-size:15px;color:#c3ccda;font-weight:700;flex:none;}
+.pc-head:active{background:rgba(45,108,223,.06);}
+
+/* 玩家详情弹窗 */
+.pd-head{display:flex;align-items:center;gap:12px;padding:4px 2px 14px;border-bottom:2px solid #f0f4fa;margin-bottom:12px;}
+.pd-token{font-size:40px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 3px 8px rgba(0,0,0,.18);}
+.pd-title{display:flex;flex-direction:column;line-height:1.3;text-align:left;}
+.pd-title b{font-size:20px;color:var(--ink);}
+.pd-title small{color:#8a97aa;font-size:13px;}
+.pd-money{background:#f5f9ff;border-radius:14px;padding:10px 14px;margin-bottom:12px;}
+.pd-m-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:14px;color:#667;}
+.pd-m-row b{color:#27ae60;font-size:15px;}
+.pd-m-row.pd-total{border-top:1px dashed #d6e2f2;margin-top:4px;padding-top:8px;font-weight:800;}
+.pd-m-row.pd-total span{color:var(--ink);font-weight:800;}
+.pd-m-row.pd-total b{color:var(--primary);font-size:18px;}
+.pd-money.hidden-money{text-align:center;padding:16px;}
+.pd-mask{font-size:15px;color:#aab;font-weight:700;}
+.pd-section-title{font-size:14px;font-weight:800;color:#556;margin:4px 2px 8px;text-align:left;}
+.pd-props{max-height:42vh;overflow-y:auto;border-radius:12px;}
+
+/* 单块地产条目 */
+.pp-item{border:1px solid #eef2f8;border-radius:12px;margin-bottom:8px;overflow:hidden;background:#fff;}
+.pp-item:last-child{margin-bottom:0;}
+.pp-row{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px;background:#f8fbff;}
+.pp-dot{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06);}
+.pp-icon{font-size:17px;flex:none;}
+.pp-name{flex:1;color:#334;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}
+.pp-tag{font-size:11px;color:#8a97aa;font-weight:700;flex:none;background:#eef3fb;padding:2px 7px;border-radius:8px;}
+.pp-detail{padding:8px 12px;}
+.pp-d-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#778;padding:2px 0;}
+.pp-d-k{color:#99a3b3;}
+.pp-d-v{font-weight:700;color:#556;}
+.pp-d-v.hot{color:#e67e22;font-weight:800;}
+.pp-rents{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.pp-rents .rr{font-size:10px;color:#8a97aa;background:#f2f5fa;border-radius:6px;padding:2px 6px;white-space:nowrap;}
+.pp-rents .rr.cur{background:linear-gradient(135deg,#f39c12,#f7d325);color:#5a4500;font-weight:800;}
+.pp-empty{padding:18px;font-size:13px;color:#aab;text-align:center;}
+.log-panel{flex:1;background:rgba(255,255,255,.7);border-radius:10px;padding:6px 7px;overflow-y:auto;font-size:10px;min-height:40px;}
+.log-item{padding:2px 0;border-bottom:1px dashed #e3e9f0;color:#556;line-height:1.3;}
+
+/* ===== 弹窗 ===== */
+.modal-layer{position:fixed;inset:0;background:rgba(20,30,50,.5);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;backdrop-filter:blur(3px);}
+.modal-layer.show{display:flex;animation:fade .2s;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:330px;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:pop .25s;}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card h3{margin:6px 0;text-align:center;}
+.modal-card p{text-align:center;color:#667;margin:8px 0;}
+.modal-actions{display:flex;gap:10px;margin-top:16px;}
+.modal-actions button{flex:1;}
+
+/* 地产卡 */
+.card-prop{border:2px solid #eee;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:12px;}
+.card-prop .cp-bar{height:34px;background:var(--g);}
+.card-prop .cp-icon{font-size:48px;margin:8px 0;}
+.card-prop h3{margin:4px;}
+.cp-price{font-weight:800;color:var(--primary);font-size:18px;}
+.cp-rent{font-size:13px;color:#889;}
+
+/* 命运/机会卡 */
+.card-fate{text-align:center;padding:14px;border-radius:16px;}
+.card-fate.chance{background:linear-gradient(135deg,#fff4d6,#ffe9a8);}
+.card-fate.chest{background:linear-gradient(135deg,#d6f0ff,#b8e4ff);}
+.cf-icon{font-size:54px;}
+.cf-text{font-size:16px;font-weight:700;color:#445;}
+
+/* 地产管理 */
+.manage-list{max-height:50vh;overflow-y:auto;}
+.manage-row{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px solid #eef2f8;font-size:14px;}
+.manage-row small{color:#27ae60;}
+.btn-mini{background:var(--primary);color:#fff;border:none;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
+.dim{color:#bbb;}
+
+/* 胜利 */
+#screen-win{align-items:center;justify-content:center;padding:24px;}
+.win-card{background:#fff;border-radius:24px;padding:36px 28px;text-align:center;box-shadow:var(--shadow);max-width:340px;width:100%;}
+.win-card h1{font-size:34px;color:var(--primary);}
+.win-card p{font-size:18px;margin:16px 0 24px;}
+
+/* toast */
+.toast{position:fixed;bottom:14%;left:50%;transform:translate(-50%,20px);background:rgba(40,50,70,.92);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;z-index:99;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ============================================================
+ * 横屏适配：游戏始终以"横屏"形态呈现，让地图尽量大
+ * - 设备本身横屏(宽>高)：直接横向布局
+ * - 设备竖屏(高>宽)：把整个游戏界面旋转 90°，
+ *   宽高互换填满屏幕，用户无需物理转动手机即可获得横屏大地图
+ * ============================================================ */
+@media (orientation:portrait){
+  #screen-game.active{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100vh;
+    height:100vw;
+    transform-origin:0 0;
+    transform:rotate(90deg) translate(0, -100vw);
+    overflow:hidden;
+  }
+  /* 弹窗层同步旋转，保持与横屏界面方向一致 */
+  .modal-layer{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vh;
+    height:100vw;
+    transform-origin:0 0;
+    transform:rotate(90deg) translate(0, -100vw);
+  }
+  .modal-layer.show{display:flex;}
+}
